@@ -1,0 +1,25 @@
+name: Build PolarizeVR iOS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PolarizeVR-source.zip'
+      - '.github/workflows/ios.yml'
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source
+        run: unzip -q PolarizeVR-source.zip
+      - name: Verify catalog
+        run: cd PolarizeVR && swiftc App/Catalog.swift Tests/main.swift -o /tmp/catalog-test && /tmp/catalog-test
+      - name: Build unsigned ARM64 IPA
+        run: cd PolarizeVR && bash build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PolarizeVR-1.0
+          path: PolarizeVR/dist/PolarizeVR-1.0-unsigned.ipa
+          if-no-files-found: error
