@@ -2,6 +2,7 @@ name: Build PolarizeVR iOS
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'PolarizeVR-source.zip'
       - '.github/workflows/ios.yml'
@@ -9,7 +10,7 @@ permissions:
   contents: read
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Unpack source
@@ -20,6 +21,6 @@ jobs:
         run: cd PolarizeVR && bash build-ipa.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: PolarizeVR-1.0
-          path: PolarizeVR/dist/PolarizeVR-1.0-unsigned.ipa
+          name: PolarizeVR-1.1
+          path: PolarizeVR/dist/PolarizeVR-1.1-unsigned.ipa
           if-no-files-found: error
